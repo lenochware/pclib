@@ -222,11 +222,7 @@ function html($block = null)
 
 function __toString()
 {
-	try {
-		return $this->html();
-	} catch (Exception $e) {
-		trigger_error($e->getMessage(), E_USER_ERROR);
-	}
+	return $this->html();
 }
 
 /**

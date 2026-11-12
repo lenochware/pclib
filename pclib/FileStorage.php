@@ -454,7 +454,7 @@ function output($loc, $showDownload = false)
 	header('Content-type: '.$file['MIMETYPE']);
 	header('Content-Disposition: '.$disposition.'; filename="'.$file['ORIGNAME'].'"');
 	
-	die($file['CONTENT']);
+	die($file['CONTENT'] ?? '');
 }
 
 /**

@@ -473,16 +473,12 @@ function toArray($deep = false)
  */
 function __toString()
 {
-	try {
-		$s = 'Object.Selection<br>';
-		$s .= $this->getSql().'<br>';
-		foreach ($this->toArray() as $key => $value) {
-			$s.= "$key: $value<br>";
-		}
-		return $s;
-	} catch (\Exception $e) {
-		trigger_error($e->getMessage(), E_USER_ERROR);
+	$s = 'Object.Selection<br>';
+	$s .= $this->getSql().'<br>';
+	foreach ($this->toArray() as $key => $value) {
+		$s.= "$key: $value<br>";
 	}
+	return $s;
 
 	//return json_encode($this->toArray());
 }

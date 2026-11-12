@@ -72,13 +72,13 @@ class ErrorHandler extends BaseObject
 
 		if (array_get($this->options, 'display') === 'php') throw $e;
 
-		http_response_code(500);
+		if (!headers_sent()) http_response_code(500);
 		$this->trigger('php-exception', ['Exception' => $e]);
 		if (array_get($this->options, 'log')) $this->logError($e);
 		if (!array_get($this->options, 'display')) exit(1);
 
 		if ($e instanceof \pclib\ApiException) {
-			http_response_code(500);
+			if (!headers_sent()) http_response_code(500);
 			die($e->getMessage());
 		}
 

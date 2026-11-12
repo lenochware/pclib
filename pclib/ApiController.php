@@ -64,7 +64,7 @@ class ApiController extends Controller
 		if (is_array($ret)) {
 			$this->outputJson($ret);
 		}
-		else die($ret);
+		else die($ret ?? '');
 	}
 
 	function getMethod()
