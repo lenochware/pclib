@@ -553,12 +553,13 @@ protected function getQuery()
 protected function getOrderByField($id)
 {
 	$sort = $this->elements[$id]['sort'] ?? null;
+	$column = $this->db->escape($id, 'ident'); //column name can be reserved word (e.g. TO)
 	if ($this->elements[$id]['type'] == 'bind') {
 		$sortedIds = array_keys($this->getItems($id));
 		$quote = function($k) { return "'".$this->db->escape($k)."'"; };
-		if ($sortedIds) return "FIELD($id, ".implode(',', array_map($quote, $sortedIds)).')';
-	} 
-	return ($sort and $sort != '1')? $sort : $id;
+		if ($sortedIds) return "FIELD($column, ".implode(',', array_map($quote, $sortedIds)).')';
+	}
+	return ($sort and $sort != '1')? $sort : $column;
 }
 
 

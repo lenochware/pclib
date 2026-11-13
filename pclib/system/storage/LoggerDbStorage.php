@@ -173,6 +173,7 @@ protected function getTableSize($tableName)
 
 function getSize()
 {
+	$this->service('db');
 	return $this->getTableSize('LOGGER') + $this->getTableSize('LOGGER_MESSAGES');
 }
 

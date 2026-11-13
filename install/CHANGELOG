@@ -1,3 +1,8 @@
+3.4.0
+- Ready for php 8.5
+- Bugfixes
+- Minimal php version is php 7.4
+
 3.3.0
 - Added class Session ($app->session)
 - Added class ApiController for building REST apis

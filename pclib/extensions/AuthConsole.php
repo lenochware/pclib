@@ -107,8 +107,15 @@ function execute($line)
 	}
 	if ($terms)
 		foreach($terms as $term) {
+			$errorsCount = count($this->errors);
 			$ok = $this->executeCmd($term);
-			if (!$ok) return false;
+			if (!$ok) {
+				//error from AuthManager (e.g. role does not exist)
+				if (count($this->errors) == $errorsCount and $this->mng->errors) {
+					$this->setError(end($this->mng->errors));
+				}
+				return false;
+			}
 		}
 
 	return true;
